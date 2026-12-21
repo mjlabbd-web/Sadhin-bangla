@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+}
+
+/* Theme 1: Cobalt Pearl (Default Premium Light) */
+:root,
+[data-theme="pearl"] {
+  --bg-canvas: #F5F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F8FAFC;
+  --bg-studio: #EDF1F7;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1D4ED8;
+  --star-color: #F59E0B;
+  --banner-panel: #0B1220;
+  --banner-panel-text: #F8FAFC;
+  --banner-panel-muted: #CBD5E1;
+  --banner-panel-accent: #93C5FD;
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 10px 26px rgba(15, 23, 42, 0.2);
+}
+
+/* Theme 2: Obsidian Gold (Premium Dark Luxury) */
+[data-theme="midnight"] {
+  --bg-canvas: #0A0E17;
+  --bg-surface: #121826;
+  --bg-surface-alt: #161E2E;
+  --bg-studio: #1B2436;
+  --bg-header: rgba(12, 17, 27, 0.9);
+  --border-color: #243045;
+  --border-strong: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent: #E2AD42;
+  --accent-hover: #F0BC54;
+  --accent-contrast: #0A0E17;
+  --accent-soft: rgba(226, 173, 66, 0.14);
+  --accent-text: #F3C463;
+  --star-color: #FBBF24;
+  --banner-panel: #141C2B;
+  --banner-panel-text: #F8FAFC;
+  --banner-panel-muted: #CBD5E1;
+  --banner-panel-accent: #F3C463;
+  --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.52);
+}
+
+/* Theme 3: Emerald Ivory (Refined Heritage Light) */
+[data-theme="emerald"] {
+  --bg-canvas: #F3F6F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F6F9F7;
+  --bg-studio: #E7EFEA;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --border-color: #D5E1D9;
+  --border-strong: #B8CABE;
+  --text-primary: #0B1F16;
+  --text-secondary: #355245;
+  --text-muted: #527061;
+  --accent: #0F6A4A;
+  --accent-hover: #0B543A;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #E5F3EC;
+  --accent-text: #0F6A4A;
+  --star-color: #D97706;
+  --banner-panel: #0B241A;
+  --banner-panel-text: #F4F9F6;
+  --banner-panel-muted: #C7DCD2;
+  --banner-panel-accent: #6EE7B7;
+  --shadow-card: 0 12px 32px rgba(11, 31, 22, 0.08);
+  --shadow-float: 0 10px 26px rgba(11, 31, 22, 0.22);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input styling for installment calculator */
+input[type="range"].emi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--border-color);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].emi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].emi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].emi-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

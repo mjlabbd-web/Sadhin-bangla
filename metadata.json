@@ -1,0 +1,6 @@
+{
+  "name": "Swadhin Bangla Electronics",
+  "description": "Official showroom showcase for Swadhin Bangla Electronics in Dighirpar, Kaliakoir, Gazipur — smartphones, refrigerators, LED TVs, home appliances, and easy installment offers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
